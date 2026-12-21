@@ -1,0 +1,21 @@
+id,name,email,phone,course,gender,status,date_registered
+1,Brian Mwangi,brian.mwangi@gmail.com,+254712345678,Python,Male,Active,2026-09-14
+2,Faith Wanjiru,faith.wanjiru@gmail.com,+254723456789,Web Development,Female,Active,2026-09-14
+3,Kevin Otieno,kevin.otieno@yahoo.com,+254734567890,JavaScript,Male,Active,2026-09-21
+4,Mercy Achieng,mercy.achieng@gmail.com,+254745678901,Scratch,Female,Active,2026-09-21
+5,Dennis Kamau,dennis.kamau@outlook.com,+254756789012,Python,Male,Inactive,2026-09-28
+6,Grace Njeri,grace.njeri@gmail.com,+254767890123,Web Development,Female,Active,2026-10-02
+7,Samuel Kiprono,samuel.kiprono@gmail.com,+254778901234,JavaScript,Male,Active,2026-10-05
+8,Lucy Wambui,lucy.wambui@yahoo.com,+254789012345,Scratch,Female,Active,2026-10-05
+9,Peter Maina,peter.maina@gmail.com,+254790123456,Python,Male,Inactive,2026-10-12
+10,Esther Chebet,esther.chebet@gmail.com,+254701234567,Web Development,Female,Active,2026-10-19
+11,Collins Odhiambo,collins.odhiambo@gmail.com,+254711223344,JavaScript,Male,Active,2026-10-26
+12,Joy Muthoni,joy.muthoni@outlook.com,+254722334455,Scratch,Female,Active,2026-11-02
+13,Victor Kariuki,victor.kariuki@gmail.com,+254733445566,Python,Male,Active,2026-11-02
+14,Naomi Atieno,naomi.atieno@yahoo.com,+254744556677,Web Development,Female,Inactive,2026-11-09
+15,Eric Mutua,eric.mutua@gmail.com,+254755667788,JavaScript,Male,Active,2026-11-16
+16,Cynthia Akinyi,cynthia.akinyi@gmail.com,+254766778899,Python,Female,Active,2026-11-23
+17,Allan Kibet,allan.kibet@gmail.com,+254777889900,Scratch,Male,Active,2026-11-30
+18,Winnie Nyambura,winnie.nyambura@outlook.com,+254788990011,Web Development,Female,Active,2026-12-07
+19,Martin Karanja,martin.karanja@gmail.com,+254799001122,JavaScript,Male,Active,2026-12-14
+20,Stella Jepchirchir,stella.jepchirchir@yahoo.com,+254700112233,Python,Female,Active,2026-12-18
