@@ -1,3 +1,5 @@
+from tkinter import ttk
+
 import customtkinter as ctk
 from PIL import Image
 
@@ -23,6 +25,8 @@ WHITE = "#FFFFFF"
 PURPLE = "#5422C9"
 GREEN = "#16A34A"
 RED = "#DC2626"
+
+COURSES = [ "Scratch", "Python", "Web Developement", "JavaScript"]
 
 
 window = ctk.CTk()
@@ -240,6 +244,168 @@ make_title(
     "Enter the student's details below.",
 )
 
+form  = ctk.CTkFrame(reg_card, fg_color="transparent")
+form.pack(fill="x", padx=25,pady=10)
+form.grid_columnconfigure((0,1),weight=1)
+
+def add_field(label, row, col, placeholder="", values=None):
+    field = ctk.CTkFrame(form, fg_color="transparent")
+    field.grid(row=row, column =col, sticky="ew", padx=10, pady=9)
+
+    ctk.CTkLabel(
+    field, text=label, font=("Arial", 13, "bold"), text_color=HEADING
+    ).pack(anchor="w", pady=(0, 6))
+
+
+    if values is not None:
+        widget = ctk.CTkComboBox(
+            field, values = values, height=42, corner_radius=8, border_color=BORDER, font=("Arial", 13)
+        )
+        widget.set("Select course")
+    
+    else:
+        widget=ctk.CTkEntry(
+            field, height=42, corner_radius=8, border_color=BORDER, font=("Arial", 13), placeholder_text=placeholder
+        )
+
+
+    widget.pack(fill="x")
+    return widget
+
+
+name_entry =add_field("Full Name", 0,0, "Enter student name")
+email_entry =add_field("Email Address", 0,1, "Enter email address")
+phone_entry =add_field("Phone Number", 1,0, "Enter phone number")
+course_combo =add_field("Select Course", 1,1, values =COURSES)
+
+
+gender_box = ctk.CTkFrame(form, fg_color="transparent")
+gender_box.grid(row=2, column =0, sticky="ew", padx=10, pady=9)
+
+
+ctk.CTkLabel(
+    gender_box, text="Gender", font=("Arial", 13, "bold"), text_color=HEADING
+    ).pack(anchor="w", pady=(0, 8))
+
+
+gender_var = ctk.StringVar(value="Male")
+
+gender_options = ctk.CTkFrame(gender_box, fg_color="transparent")
+gender_options.pack(anchor="w")
+
+ctk.CTkRadioButton(gender_options, text="Male", variable=gender_var, value="Male").pack(side ="left",padx=(0,18))
+ctk.CTkRadioButton(gender_options, text="Female", variable=gender_var, value="Female").pack(side ="left")
+
+status_box = ctk.CTkFrame(form, fg_color="transparent")
+status_box.grid(row=2, column =1, sticky="ew", padx=10, pady=9)
+
+ctk.CTkLabel(
+    status_box, text="Student Status", font=("Arial", 13, "bold"), text_color=HEADING
+    ).pack(anchor="w", pady=(0, 8))
+
+status_var = ctk.StringVar(value="Active")
+
+ctk.CTkSegmentedButton(status_box, values =["Active","Inactive"], variable=status_var, selected_color=BLUE, selected_hover_color=BLUE_HOVER).pack(anchor ="w")
+
+form_buttons = ctk.CTkFrame(reg_card, fg_color="transparent")
+form_buttons.pack(anchor="e" ,padx=28, pady=25)
+
+
+
+submit_button =ctk.CTkButton(
+    form_buttons, text="Register Student", font=("Arial", 13, "bold"), text_color=WHITE, width=180, height=42,
+    fg_color=BLUE, hover_color=BLUE_HOVER, image= icons.get("save"), compound = "left"
+)
+submit_button .pack(side="left", padx =5)
+
+clear_button =ctk.CTkButton(
+    form_buttons, text="Clear Form", text_color=WHITE, width=140, height=42,
+    fg_color="#64748B", hover_color="#475569", image= icons.get("refresh"), compound = "left"
+)
+clear_button.pack(side="left", padx =5)
+
+# will be hidden untill there is an existing record for editting
+cancel_edit_button =ctk.CTkButton(
+    form_buttons, text="Cancel Edit", text_color=HEADING, width=120, height=42,
+   fg_color=("#E2E8F0", "#334155"), hover_color=("#CBD5E1", "#475569"),
+)
+# cancel_edit_button.pack(side="left", padx =5)
+
+
+# Students Page
+
+students_card = ctk.CTkFrame(students_page, fg_color=CARD, corner_radius=12)
+students_card.pack(fill="both", expand=True,  padx=8, pady=8)
+
+make_title(
+    students_card,
+    "Students Records",
+    "Search, filter, view, edit, export or remove student records.",
+)
+
+
+
+toolbar = ctk.CTkFrame(students_card, fg_color="transparent")
+toolbar.pack(fill="x", padx=20, pady=8)
+
+search_entry =ctk.CTkEntry(
+            toolbar, width=270, height=38, corner_radius=8,  font=("Arial", 13), placeholder_text="Search name, email and phone..."
+        )
+search_entry.pack(side="left", padx= (0,10))
+
+
+course_filter = ctk.CTkComboBox(
+            toolbar, values = ["All Courses"] + COURSES,  width=175, height=38, )
+
+
+course_filter.set("All Courses")
+course_filter.pack(side="left", padx= 5)
+
+
+
+
+status_filter = ctk.CTkComboBox(
+            toolbar, values = ["All Statuses", "Active", "Inactive"] ,  width=145, height=38, )
+
+
+status_filter.set("All Statuses")
+status_filter.pack(side="left", padx= 5)
+
+
+
+table_holder = ctk.CTkFrame(students_card, fg_color=CARD, corner_radius= 14, border_width=1, border_color=BORDER)
+
+table_holder.pack(fill="both", padx=18, pady=10, expand =True)
+
+# tree_style
+columns = ("ID", "Name", "Email", "Phone", "Course", "Gender", "Status", "Date")
+student_table= ttk.Treeview(
+    table_holder, columns=columns, show="headings", height=5
+)
+
+
+for col in columns:
+    student_table.heading(col, text=col)
+    student_table.column(col, width=110)
+
+table_scroll = ctk.CTkScrollbar(
+    table_holder,
+    orientation="vertical",
+    command = student_table.yview
+)
+
+
+
+student_table.pack(side="left", fill="both", expand = True)
+table_scroll.pack(side="right", fill="y")
+
+
+
+
+
+
+
+
 
 
 
@@ -279,7 +445,7 @@ def show_page(page_name):
 
 
 
-show_page("Register Student")
+show_page("Students")
 
 
 window.mainloop()
